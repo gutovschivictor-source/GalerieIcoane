@@ -489,6 +489,24 @@ a:focus-visible,button:focus-visible{
   .dropdown-opt svg{ width:13px; height:13px; opacity:0; }
   .dropdown-opt.active svg{ opacity:1; }
 
+  /* iconițe în loc de text la sortare: toate de aceeași mărime */
+  .seg-btn{ width:64px; height:44px; padding:0; justify-content:center; }
+  .seg-btn svg.ic, .dropdown-opt svg.ic{ width:22px; height:22px; opacity:1; transform:none; flex:0 0 auto; }
+  #menuNume{ min-width:76px; }
+  #menuNume .dropdown-opt{ position:relative; height:44px; padding:0; justify-content:center; }
+  #menuNume .dropdown-opt svg:not(.ic){ display:none; }
+
+  /* stilul iconiței "Personalizat" (foaie + stilou), cu animație la hover */
+  .ic{ overflow:visible; }
+  .ic .f, .ic .acc{ transform-origin:12px 12px; transition:transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .ic .acc{ transform-origin:19px 6px; }
+  .ic .ft, .ic .fr{ stroke-dasharray:100 100; transition:stroke-dashoffset .3s cubic-bezier(.34,1.56,.64,1), opacity .1s ease; }
+  .ic .fr{ stroke-dashoffset:100; opacity:0; }
+  button:hover > .ic .f{ transform:scale(1.05); }
+  button:hover > .ic .acc{ transform:rotate(-14deg) translate(1px,0); }
+  button:hover > .ic .ft{ stroke-dashoffset:-20; }
+  button:hover > .ic .fr{ stroke-dashoffset:4; opacity:1; }
+
   /* ---------- GRID ---------- */
   .grid-wrap{ max-width:1040px; margin:0 auto; padding:34px 10px 90px; }
   .grid{
@@ -1217,29 +1235,24 @@ html.no-scroll, body.no-scroll{
 
 <div class="filters">
   <div class="segment">
-    <button class="seg-btn active" data-filter="toate">Toate</button>
+    <button class="seg-btn active" data-filter="toate" aria-label="Toate" title="Toate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="m6 18 4.5-5 3 3 2-2 3 4"/><g class="acc"><rect x="15" y="1.5" width="3" height="3" rx="1"/><rect x="20" y="1.5" width="3" height="3" rx="1"/><rect x="15" y="6.5" width="3" height="3" rx="1"/><rect x="20" y="6.5" width="3" height="3" rx="1"/></g></svg></button>
 
     <div class="seg-wrap">
-      <button class="seg-btn" id="sortBtnNume">
-        Nume
-             </button>
+      <button class="seg-btn" id="sortBtnNume" aria-label="Sortare după nume" title="Sortare după nume"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="M7 13h6"/><path d="M7 17h9"/><g class="acc"><path d="m15.5 9.5 3.500-8 3.500 8"/><path d="M16.900 6.500h4.200"/></g></svg></button>
       <div class="dropdown" id="menuNume">
-        <button class="dropdown-opt" data-dir="asc">
-          A - Z
+        <button class="dropdown-opt" data-dir="asc" aria-label="A - Z" title="A - Z">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="m5.5 13 3-6 3 6"/><path d="M6.7 11h3.6"/><path d="M13 13h5l-5 6h5"/><g class="acc"><path d="M19 2v7"/><path d="m16 6 3 3 3-3"/></g></svg>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
         </button>
-        <button class="dropdown-opt" data-dir="desc">
-          Z - A
+        <button class="dropdown-opt" data-dir="desc" aria-label="Z - A" title="Z - A">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="M5.5 7h5l-5 6h5"/><path d="m12.5 19 3-6 3 6"/><path d="M13.7 17h3.6"/><g class="acc"><path d="M19 2v7"/><path d="m16 6 3 3 3-3"/></g></svg>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
         </button>
       </div>
     </div>
 
     <div class="seg-wrap">
-      <button class="seg-btn" id="sortBtnPret">
-        Preț
-       
-      </button>
+      <button class="seg-btn" id="sortBtnPret" aria-label="Sortare după preț" title="Sortare după preț"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="M7 13h6"/><path d="M7 17h9"/><g class="acc"><path d="M17 2h3.5A1.5 1.5 0 0 1 22 3.500V7l-4.500 4.500-5-5z"/><path d="M19 5h.01"/></g></svg></button>
       <div class="dropdown" id="menuPret">
         <button class="dropdown-opt" data-dir="asc">
           Cel mai mic
