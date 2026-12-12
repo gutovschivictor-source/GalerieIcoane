@@ -1007,34 +1007,25 @@ a:focus-visible,button:focus-visible{
     width:100%;
   }
 
+/* ---------- FOOTER (compact) ---------- */
 footer{
-  position:relative;
-  margin-top:40px;
-  padding:58px 24px 30px;
+  margin-top:0;
+  padding:0 24px 22px;
 }
-footer::before{
-  content:'';
-  position:absolute;
-  top:0;left:50%;
-  transform:translateX(-50%);
-  width:min(90%,640px);
-  height:2px;
-  background-image:radial-gradient(circle,var(--gold-mat) 1.6px,transparent 1.7px);
-  background-size:16px 2px;
-  background-repeat:repeat-x;
-}
-.footer-inner{max-width:1040px;margin:0 auto;}
-.footer-top{
+.footer-inner{
+  max-width:992px;
+  margin:0 auto;
+  padding-top:20px;
+  border-top:1px solid var(--hair);
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:28px;
+  gap:12px;
   text-align:center;
 }
-.footer-brand-col{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:340px;}
-.footer-brand{display:flex;align-items:center;gap:10px;}
+.footer-brand{display:flex;align-items:center;gap:9px;}
 .footer-brand-mark{
-  width:32px; height:32px;
+  width:28px; height:28px;
   border-radius:50%;
   overflow:hidden;
   flex:0 0 auto;
@@ -1042,106 +1033,48 @@ footer::before{
   align-items:center;
   justify-content:center;
 }
-.footer-brand-mark img{
-  width:150%; height:150%;
-  object-fit:cover;
-  display:block;
-}
+.footer-brand-mark img{width:150%;height:150%;object-fit:cover;display:block;}
 .footer-brand-name{
   font-family:'Fraunces',serif;
   font-weight:600;
-  font-size:14px;
+  font-size:12.5px;
   letter-spacing:.14em;
   text-transform:uppercase;
   color:var(--ink);
+  white-space:nowrap;
 }
-.footer-tagline{font-size:13px;font-weight:500;color:var(--muted);line-height:1.6;margin:0;}
-
-.footer-badges{
-  list-style:none;margin:0;padding:0;
-  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
-}
-.footer-badges li{
-  display:flex;align-items:center;gap:6px;
-  font-size:12px;font-weight:700;color:var(--gold);
-  background:var(--gold-mat);
-  padding:7px 13px;border-radius:20px;
-}
-.footer-badges svg{width:14px;height:14px;flex:0 0 auto;}
-
-.footer-contact-col{display:flex;flex-direction:column;align-items:center;gap:14px;}
-.footer-wa-link{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:13.5px;font-weight:700;color:#fff;
-  background:var(--oxblood);
-  padding:11px 20px;border-radius:20px;
-  text-decoration:none;
-  transition:background .2s ease,transform .15s ease;
-}
-.footer-wa-link:hover{background:#6a2323;}
-.footer-wa-link:active{transform:scale(.98);}
-.footer-wa-link svg{width:16px;height:16px;}
-
-.footer-socials{display:flex;gap:10px;}
+.footer-info{font-size:12px;line-height:1.6;color:var(--muted);}
+.footer-info p{margin:0;}
+.footer-copy{font-size:11px;opacity:.85;}
+.footer-socials{display:flex;gap:8px;}
 .social-btn{
-  width:44px;height:44px;border-radius:50%;border:none;
-  background:var(--panel);color:var(--gold);
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;text-decoration:none;
-  transition:background .2s ease,color .2s ease;
-}
-.social-btn:hover{background:var(--gold-mat);}
-.social-btn svg{width:19px;height:19px;}
-.social-btn .icon-whatsapp{width:22px;height:22px;}
-
-.footer-bottom{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
-  font-size:11.5px;color:var(--muted);
-  margin-top:34px;padding-top:16px;
-  border-top:1px solid var(--hair);
-}
-.footer-bottom span::after{content:'·';margin-left:6px;color:var(--hair);}
-.footer-bottom span:last-child::after{content:'';}
-
-@media (min-width:700px){
-  .footer-top{
-    flex-direction:row;
-    align-items:flex-start;
-    justify-content:space-between;
-    text-align:left;
-    gap:32px;
-  }
-  .footer-brand-col{align-items:flex-start;text-align:left;}
-  .footer-badges{justify-content:flex-start;}
-  .footer-contact-col{align-items:flex-end;}
-  .footer-bottom{justify-content:space-between;}
-}
-.social-btn{
-  width:42px;
-  height:42px;
+  width:36px; height:36px;
   border-radius:50%;
-  border:none;
   background:var(--panel);
   color:var(--gold);
   display:flex;
   align-items:center;
   justify-content:center;
-  cursor:pointer;
-  transition:background .2s ease, color .2s ease, transform .2s ease;
+  text-decoration:none;
+  transition:background .2s ease;
 }
-.social-btn svg{ width:19px; height:19px; }
-.social-btn:hover{
-  background:var(--gold-mat);
+.social-btn:hover{background:var(--gold-mat);}
+.social-btn svg{width:17px;height:17px;}
+.social-btn .icon-whatsapp{width:20px;height:20px;}
 
+/* tabletă și desktop: totul pe un singur rând */
+@media (min-width:700px){
+  .footer-inner{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    gap:20px;
+  }
+  .footer-brand{justify-self:start;}
+  .footer-socials{justify-self:end;}
 }
-.social-btn .icon-whatsapp{
-  width:23px;
-  height:23px;
-}
-
-.social-btn .icon-whatsapp{
-  width:23px;
-  height:23px;
+/* loc pentru butonul "înapoi sus", să nu acopere iconițele */
+@media (min-width:700px) and (max-width:1150px){
+  footer{padding-right:80px;}
 }
   /* ---------- SCROLL TO TOP ---------- */
   .scroll-top-btn{
@@ -1334,53 +1267,25 @@ html.no-scroll, body.no-scroll{
 
 <footer>
   <div class="footer-inner">
-    <div class="footer-top">
-
-      <div class="footer-brand-col">
-        <div class="footer-brand">
-          <div class="footer-brand-mark">
-            <img src="logo.png" alt="Fides et Art">
-          </div>
-          <span class="footer-brand-name">Fides et Art</span>
-        </div>
-        <p class="footer-tagline">Icoane ortodoxe pictate manual, în tradiția bizantină. Fiecare lucrare poate fi personalizată cu sfântul dorit.</p>
+    <div class="footer-brand">
+      <div class="footer-brand-mark">
+        <img src="logo.png" alt="">
       </div>
-
-      <ul class="footer-badges" aria-label="De ce Fides et Art">
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
-          Pictură 100% manuală
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.8l-6.3 4.2L8 13.8 2 9.2h7.6z"/></svg>
-          Personalizare la cerere
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="7" width="14" height="10" rx="1.5"/><path d="M15 10h3.5L21 13.5V17h-6z"/><circle cx="6" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/></svg>
-          Livrare în Moldova
-        </li>
-      </ul>
-
-      <div class="footer-contact-col">
-        <a class="footer-wa-link" href="https://wa.me/37360400898" target="_blank" rel="noopener">
-          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.096 3 3.5 8.596 3.5 15.504c0 2.64.79 5.09 2.15 7.14L4 28l5.51-1.64a12.44 12.44 0 0 0 6.494 1.79c6.908 0 12.504-5.596 12.504-12.504S22.912 3 16.004 3zm0 22.86a10.32 10.32 0 0 1-5.594-1.63l-.4-.25-4.03 1.2 1.22-3.93-.26-.41a10.32 10.32 0 0 1-1.68-5.66c0-5.72 4.66-10.38 10.38-10.38 5.72 0 10.38 4.66 10.38 10.38.006 5.72-4.654 10.38-10.374 10.68zm5.68-7.77c-.31-.156-1.836-.906-2.12-1.01-.284-.104-.49-.156-.696.156-.206.312-.798 1.01-.978 1.216-.18.206-.36.234-.668.078-1.818-.906-3.01-1.618-4.208-3.67-.318-.546.318-.508.91-1.69.1-.206.05-.386-.05-.542-.104-.156-.696-1.678-.954-2.298-.252-.606-.51-.524-.7-.534-.18-.008-.386-.01-.592-.01-.206 0-.542.078-.826.39-.284.312-1.082 1.06-1.082 2.586 0 1.526 1.112 3 1.266 3.208.156.206 2.15 3.286 5.212 4.478 2.586 1.014 3.114.812 3.68.762.566-.05 1.836-.75 2.096-1.472.26-.722.26-1.34.182-1.472-.078-.13-.284-.208-.594-.364z"/></svg>
-          Scrie-ne pe WhatsApp
-        </a>
-        <div class="footer-socials">
-          <a class="social-btn" href="https://wa.me/37360400898" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
-            <svg class="icon-whatsapp" viewBox="0 0 32 32" fill="currentColor"><path d="M16.004 3C9.096 3 3.5 8.596 3.5 15.504c0 2.64.79 5.09 2.15 7.14L4 28l5.51-1.64a12.44 12.44 0 0 0 6.494 1.79c6.908 0 12.504-5.596 12.504-12.504S22.912 3 16.004 3zm0 22.86a10.32 10.32 0 0 1-5.594-1.63l-.4-.25-4.03 1.2 1.22-3.93-.26-.41a10.32 10.32 0 0 1-1.68-5.66c0-5.72 4.66-10.38 10.38-10.38 5.72 0 10.38 4.66 10.38 10.38.006 5.72-4.654 10.38-10.374 10.68zm5.68-7.77c-.31-.156-1.836-.906-2.12-1.01-.284-.104-.49-.156-.696.156-.206.312-.798 1.01-.978 1.216-.18.206-.36.234-.668.078-1.818-.906-3.01-1.618-4.208-3.67-.318-.546.318-.508.91-1.69.1-.206.05-.386-.05-.542-.104-.156-.696-1.678-.954-2.298-.252-.606-.51-.524-.7-.534-.18-.008-.386-.01-.592-.01-.206 0-.542.078-.826.39-.284.312-1.082 1.06-1.082 2.586 0 1.526 1.112 3 1.266 3.208.156.206 2.15 3.286 5.212 4.478 2.586 1.014 3.114.812 3.68.762.566-.05 1.836-.75 2.096-1.472.26-.722.26-1.34.182-1.472-.078-.13-.284-.208-.594-.364z"/></svg>
-          </a>
-          <a class="social-btn" href="https://instagram.com/fides_et_art" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
-          </a>
-        </div>
-      </div>
-
+      <span class="footer-brand-name">Fides et Art</span>
     </div>
 
-    <div class="footer-bottom">
-      <span>© Fides et Art 2026</span>
-      <span>Toate lucrările sunt realizate manual</span>
+    <div class="footer-info">
+      <p>Pictate manual · Personalizate · Livrare în Moldova</p>
+      <p class="footer-copy">© Fides et Art 2026</p>
+    </div>
+
+    <div class="footer-socials">
+      <a class="social-btn" href="https://wa.me/37360400898" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+        <svg class="icon-whatsapp" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.096 3 3.5 8.596 3.5 15.504c0 2.64.79 5.09 2.15 7.14L4 28l5.51-1.64a12.44 12.44 0 0 0 6.494 1.79c6.908 0 12.504-5.596 12.504-12.504S22.912 3 16.004 3zm0 22.86a10.32 10.32 0 0 1-5.594-1.63l-.4-.25-4.03 1.2 1.22-3.93-.26-.41a10.32 10.32 0 0 1-1.68-5.66c0-5.72 4.66-10.38 10.38-10.38 5.72 0 10.38 4.66 10.38 10.38.006 5.72-4.654 10.38-10.374 10.68zm5.68-7.77c-.31-.156-1.836-.906-2.12-1.01-.284-.104-.49-.156-.696.156-.206.312-.798 1.01-.978 1.216-.18.206-.36.234-.668.078-1.818-.906-3.01-1.618-4.208-3.67-.318-.546.318-.508.91-1.69.1-.206.05-.386-.05-.542-.104-.156-.696-1.678-.954-2.298-.252-.606-.51-.524-.7-.534-.18-.008-.386-.01-.592-.01-.206 0-.542.078-.826.39-.284.312-1.082 1.06-1.082 2.586 0 1.526 1.112 3 1.266 3.208.156.206 2.15 3.286 5.212 4.478 2.586 1.014 3.114.812 3.68.762.566-.05 1.836-.75 2.096-1.472.26-.722.26-1.34.182-1.472-.078-.13-.284-.208-.594-.364z"/></svg>
+      </a>
+      <a class="social-btn" href="https://instagram.com/fides_et_art" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
+      </a>
     </div>
   </div>
 </footer>
