@@ -121,25 +121,22 @@ a:focus-visible,button:focus-visible{
     0%{ background-position:100% 50%; }
     100%{ background-position:0 50%; }
   }
-  .sk-header{ text-align:center; margin-bottom:34px; }
+  .sk-wrap.sk-wrap{ max-width:none; padding:0; }
+  .sk-hero{ display:none; }
+  .sk-header{ max-width:1040px; margin:0 auto; padding:56px 24px 20px; position:relative; z-index:2; }
+  .sk-logo.sk-logo{ width:88px; height:88px; box-shadow:0 0 0 4px var(--bg); }
   .sk-bar{ border-radius:6px; margin:0 auto; }
-  .sk-eyebrow{ width:70px; height:10px; margin-bottom:14px; }
-  .sk-title{ width:260px; height:26px; margin-bottom:12px; }
-  .sk-sub{ width:200px; height:12px; }
-  .sk-search{
-    width:100%;
-    max-width:420px;
-    height:44px;
-    border-radius:14px;
-    margin:0 auto 18px;
+  .sk-brand-name.sk-brand-name{ height:18px; }
+  .sk-actions{ display:flex; justify-content:center; gap:10px; margin-top:26px; }
+  .sk-btn{ width:44px; height:44px; border-radius:14px; }
+  .sk-segment{ width:238px; height:43px; border-radius:14px; margin:45px auto 0; }
+  .sk-grid{ max-width:1040px; margin:0 auto; padding:34px 10px 90px; }
+  @media (max-width:640px){
+    .sk-hero{ display:block; position:absolute; top:0; left:0; width:100%; aspect-ratio:16/9; border-radius:0; }
+    .sk-hero::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:26px; background:var(--bg); border-radius:25px 25px 0 0; }
+    .sk-header{ padding-top:calc(56.25vw - 69px); }
   }
-  .sk-filters{
-    display:flex;
-    justify-content:center;
-    gap:8px;
-    margin-bottom:36px;
-  }
-  .sk-pill{ width:70px; height:34px; border-radius:12px; }
+  @media (max-width:359px){ .sk-grid.sk-grid{ grid-template-columns:1fr; } }
   .sk-grid{
     display:grid;
     grid-template-columns:repeat(2,1fr);
@@ -156,21 +153,6 @@ a:focus-visible,button:focus-visible{
   }
 
 /* DUPĂ */
-  .sk-card::after{
-    content:'';
-    position:absolute;
-    top:-60%; bottom:-60%;
-    width:70%; left:-90%;
-    transform:rotate(15deg);
-    background:linear-gradient(90deg,
-      rgba(255,255,255,0) 0%,
-      rgba(255,255,255,.15) 30%,
-      rgba(255,255,255,.55) 50%,
-      rgba(255,255,255,.15) 70%,
-      rgba(255,255,255,0) 100%);
-    filter:blur(0px);
-    animation:cardRaySweep 1.5s cubic-bezier(.42,0,.58,1) infinite;
-  }
   @keyframes cardRaySweep{
     0%{ left:-90%; }
     55%{ left:130%; }
@@ -407,6 +389,29 @@ a:focus-visible,button:focus-visible{
   }
   .search-count b{ color:var(--gold); font-weight:700; }
 
+  /* căutare compactă: pătrat 44x44, se extinde la click */
+  .search-bar{ width:44px; height:44px; flex:0 0 auto; transition:width .45s cubic-bezier(.4,0,.2,1); }
+  .search-bar:focus-within, .search-bar.has-value{ width:min(420px, calc(100% - 54px)); }
+  .search-bar svg.search-icon{ left:13px; width:18px; height:18px; }
+  .search-bar:hover svg.search-icon, .search-bar:focus-within svg.search-icon{ transform:translateY(-50%); }
+  .search-bar input{ height:44px; padding:0 0 0 40px; font-size:16px; cursor:pointer; text-overflow:clip;
+    transition:padding .45s cubic-bezier(.4,0,.2,1), background .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .search-bar input::placeholder{ opacity:0; transition:opacity .1s ease; }
+  .search-bar:focus-within input, .search-bar.has-value input{ padding-right:40px; cursor:text; }
+  .search-bar:focus-within input::placeholder{ opacity:1; transition:opacity .2s ease .25s; }
+
+
+  /* efect splash la deschidere și închidere */
+  .search-bar:focus-within{ transition:width .5s cubic-bezier(.34,1.4,.64,1); }
+  .search-bar::after{ content:""; position:absolute; pointer-events:none; opacity:0; }
+  .search-bar::after{ left:19px; top:19px; width:6px; height:6px; border-radius:50%; color:var(--gold); }
+  .search-bar.splash::after{ animation:splash-stropi .55s cubic-bezier(.2,.7,.3,1); }
+  @keyframes splash-stropi{
+    from{ opacity:1; box-shadow:0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+    to{ opacity:0; box-shadow:0 -34px 0 -1px, 29px -22px 0 -2px, 33px 19px 0 -1px, 2px 35px 0 -2px, -30px 21px 0 -1px, -31px -19px 0 -2px; }
+  }
+  @media (prefers-reduced-motion:reduce){ .search-bar::after{ display:none; } }
+
   /* ---------- SEGMENTED FILTER (iOS style) ---------- */
   .filters{
     max-width:1040px;
@@ -494,9 +499,9 @@ a:focus-visible,button:focus-visible{
   .segment > .seg-btn, .segment > .seg-wrap{ flex:1; }
   .seg-btn{ width:100%; height:35px; padding:0; justify-content:center; }
   .seg-btn svg.ic, .dropdown-opt svg.ic{ width:22px; height:22px; opacity:1; transform:none; flex:0 0 auto; }
-  #menuNume{ min-width:76px; }
-  #menuNume .dropdown-opt{ position:relative; height:44px; padding:0; justify-content:center; }
-  #menuNume .dropdown-opt svg:not(.ic){ display:none; }
+  #menuNume, #menuPret{ min-width:76px; }
+  #menuNume .dropdown-opt, #menuPret .dropdown-opt{ position:relative; height:44px; padding:0; justify-content:center; }
+  #menuNume .dropdown-opt svg:not(.ic), #menuPret .dropdown-opt svg:not(.ic){ display:none; }
 
   /* stilul iconiței "Personalizat" (foaie + stilou), cu animație la hover */
   .ic{ overflow:visible; }
@@ -505,9 +510,6 @@ a:focus-visible,button:focus-visible{
   .ic .ft, .ic .fr{ stroke-dasharray:100 100; transition:stroke-dashoffset .3s cubic-bezier(.34,1.56,.64,1), opacity .1s ease; }
   .ic .fr{ stroke-dashoffset:100; opacity:0; }
   button:hover > .ic .f{ transform:scale(1.05); }
-  button:hover > .ic .acc{ transform:rotate(-14deg) translate(1px,0); }
-  button:hover > .ic .ft{ stroke-dashoffset:-20; }
-  button:hover > .ic .fr{ stroke-dashoffset:4; opacity:1; }
 
   /* ---------- GRID ---------- */
   .grid-wrap{ max-width:1040px; margin:0 auto; padding:34px 10px 90px; }
@@ -1163,6 +1165,21 @@ html.no-scroll, body.no-scroll{
     .hero-video-frame{ display:block; }
     header{ position:relative; z-index:2; }
   }
+
+  /* sub poza din hero: linia de sus rotunjită la 25px */
+  .hero-video-frame::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:26px; background:var(--bg); border-radius:25px 25px 0 0; }
+
+  /* o singură rază de lumină peste tot loaderul */
+  .loader .shimmer{ background:var(--gold-mat); animation:none; }
+  .loader-ray{ position:absolute; inset:0; z-index:10; pointer-events:none; overflow:hidden; }
+  .loader-ray::after{
+    content:''; position:absolute;
+    top:-20%; bottom:-20%; width:120%; left:-140%; filter:blur(28px);
+    transform:rotate(15deg);
+    background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.12) 25%, rgba(255,255,255,.38) 50%, rgba(255,255,255,.12) 75%, rgba(255,255,255,0) 100%);
+    animation:cardRaySweep 1.8s cubic-bezier(.42,0,.58,1) infinite;
+  }
+
 </style>
 </head>
 <body>
@@ -1171,22 +1188,22 @@ html.no-scroll, body.no-scroll{
      Înlocuiește "painting.jpg" cu fișierul tău video (pune-l în
      același folder cu site-ul, sau schimbă calea către el). ---------- -->
 <div class="hero-video-frame" aria-hidden="true">
-   <img src="painting.jpg" alt="" style="width:100%; height:100%; object-fit:cover; display:block;">
+   <img src="painting.png" alt="" style="width:100%; height:100%; object-fit:cover; display:block;">
 </div>
 
 <!-- ---------- LOADER (schiță a site-ului) ---------- -->
 <div class="loader" id="pageLoader">
   <div class="sk-wrap">
+<div class="sk-hero shimmer"></div>
 <div class="sk-header">
   <div class="sk-logo shimmer"></div>
   <div class="sk-bar sk-brand-name shimmer"></div>
 </div>
-    <div class="sk-bar sk-search shimmer"></div>
-    <div class="sk-filters">
-      <div class="sk-pill shimmer"></div>
-      <div class="sk-pill shimmer"></div>
-      <div class="sk-pill shimmer"></div>
+    <div class="sk-actions">
+      <div class="sk-btn shimmer"></div>
+      <div class="sk-btn shimmer"></div>
     </div>
+    <div class="sk-segment shimmer"></div>
     <div class="sk-grid">
       <div class="sk-card"><div class="sk-thumb-wrap"><div class="sk-thumb shimmer"></div></div><div class="sk-caption"><div class="sk-line shimmer"></div><div class="sk-line short shimmer"></div></div></div>
       <div class="sk-card"><div class="sk-thumb-wrap"><div class="sk-thumb shimmer"></div></div><div class="sk-caption"><div class="sk-line shimmer"></div><div class="sk-line short shimmer"></div></div></div>
@@ -1200,6 +1217,32 @@ html.no-scroll, body.no-scroll{
   </div>
 </div>
 
+<script>
+// o singură rază, decupată exact pe forma chenarelor din loader
+(function(){
+  const loader = document.getElementById('pageLoader');
+  const ray = document.createElement('div');
+  ray.className = 'loader-ray';
+  loader.appendChild(ray);
+  function clipRay(){
+    const base = loader.getBoundingClientRect();
+    let d = '';
+    loader.querySelectorAll('.sk-hero, .sk-logo, .sk-brand-name, .sk-btn, .sk-segment, .sk-card').forEach(el => {
+      const b = el.getBoundingClientRect();
+      const x = b.left - base.left, y = b.top - base.top, w = b.width;
+      let h = b.height, r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+      if(el.classList.contains('sk-hero')) h -= 25;      // fără partea acoperită de fundal
+      if(el.classList.contains('sk-logo')) r = w / 2;    // cerc
+      if(w <= 0 || h <= 0) return;
+      r = Math.min(r, w / 2, h / 2);
+      d += `M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${2*r-w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2*r-h}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+    });
+    ray.style.clipPath = `path('${d}')`;
+  }
+  clipRay();
+  window.addEventListener('resize', clipRay);
+})();
+</script>
 <header>
   <div class="brand">
     <div class="brand-mark">
@@ -1213,7 +1256,7 @@ html.no-scroll, body.no-scroll{
 
 <div class="search-wrap">
   <div class="search-bar" id="searchBar">
-    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <svg class="ic search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M20 11a9 9 0 0 1-18 0"/><path d="M2.6 7.8A9 9 0 0 1 12.5 2.1"/><path d="m17.5 17.5 4.5 4.5"/></g><g class="acc"><path d="M19 2.5v5M16.5 5h5"/></g></svg>
     <input type="text" id="searchInput" placeholder="Caută o icoană…" autocomplete="off" spellcheck="false">
     <button class="search-clear" id="searchClear" title="Șterge căutarea" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -1237,31 +1280,31 @@ html.no-scroll, body.no-scroll{
 
 <div class="filters">
   <div class="segment">
-    <button class="seg-btn active" data-filter="toate" aria-label="Toate" title="Toate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="m6 18 4.5-5 3 3 2-2 3 4"/><g class="acc"><rect x="15" y="1.5" width="3" height="3" rx="1"/><rect x="20" y="1.5" width="3" height="3" rx="1"/><rect x="15" y="6.5" width="3" height="3" rx="1"/><rect x="20" y="6.5" width="3" height="3" rx="1"/></g></svg></button>
+    <button class="seg-btn active" data-filter="toate" aria-label="Toate" title="Toate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="m6 18 4.5-5 3 3 2-2 3 4"/><g class="acc"><rect x="15.5" y="1" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/><rect x="20.5" y="1" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/><rect x="15.5" y="5.5" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/><rect x="20.5" y="5.5" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/></g></svg></button>
 
     <div class="seg-wrap">
-      <button class="seg-btn" id="sortBtnNume" aria-label="Sortare după nume" title="Sortare după nume"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="M7 13h6"/><path d="M7 17h9"/><g class="acc"><path d="m15.5 9.5 3.500-8 3.500 8"/><path d="M16.900 6.500h4.200"/></g></svg></button>
+      <button class="seg-btn" id="sortBtnNume" aria-label="Sortare după nume" title="Sortare după nume"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="M7 13h6"/><path d="M7 17h9"/><g class="acc"><path stroke-width="1.5" d="m16.5 7.5 2.75-6 2.75 6"/><path stroke-width="1.5" d="M17.6 5h3.3"/></g></svg></button>
       <div class="dropdown" id="menuNume">
         <button class="dropdown-opt" data-dir="asc" aria-label="A - Z" title="A - Z">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="m5.5 13 3-6 3 6"/><path d="M6.7 11h3.6"/><path d="M13 13h5l-5 6h5"/><g class="acc"><path d="M19 2v7"/><path d="m16 6 3 3 3-3"/></g></svg>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path stroke-width="1.5" d="m6 12 2.5-5 2.5 5"/><path stroke-width="1.5" d="M7.2 10h2.6"/><path stroke-width="1.5" d="M14 13h4l-4 5h4"/><g class="acc"><path d="M19 2v7"/><path d="m16 6 3 3 3-3"/></g></svg>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
         </button>
         <button class="dropdown-opt" data-dir="desc" aria-label="Z - A" title="Z - A">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="M5.5 7h5l-5 6h5"/><path d="m12.5 19 3-6 3 6"/><path d="M13.7 17h3.6"/><g class="acc"><path d="M19 2v7"/><path d="m16 6 3 3 3-3"/></g></svg>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path stroke-width="1.5" d="M6 7h4l-4 5h4"/><path stroke-width="1.5" d="m13 18 2.5-5 2.5 5"/><path stroke-width="1.5" d="M14.2 16h2.6"/><g class="acc"><path d="M19 2v7"/><path d="m16 6 3 3 3-3"/></g></svg>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
         </button>
       </div>
     </div>
 
     <div class="seg-wrap">
-      <button class="seg-btn" id="sortBtnPret" aria-label="Sortare după preț" title="Sortare după preț"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="M7 13h6"/><path d="M7 17h9"/><g class="acc"><path d="M17 2h3.5A1.5 1.5 0 0 1 22 3.500V7l-4.500 4.500-5-5z"/><path d="M19 5h.01"/></g></svg></button>
+      <button class="seg-btn" id="sortBtnPret" aria-label="Sortare după preț" title="Sortare după preț"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="M7 13h6"/><path d="M7 17h9"/><g class="acc"><path d="M19 1.5h2.5A1.5 1.5 0 0 1 23 3v3l-4 4-4.5-4.5z"/><path d="M20 4.5h.01"/></g></svg></button>
       <div class="dropdown" id="menuPret">
-        <button class="dropdown-opt" data-dir="asc">
-          Cel mai mic
+        <button class="dropdown-opt" data-dir="asc" aria-label="Cel mai mic preț" title="Cel mai mic preț">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="M6.5 18v-2M11 18v-5M15.5 18v-8"/><g class="acc"><path d="M19 9V2"/><path d="m16 5 3-3 3 3"/></g></svg>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
         </button>
-        <button class="dropdown-opt" data-dir="desc">
-          Cel mai mare
+        <button class="dropdown-opt" data-dir="desc" aria-label="Cel mai mare preț" title="Cel mai mare preț">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="f"><path d="M2 12C2 16.714 2 19.0711 3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12V10.5"/><path class="fr" pathLength="100" d="M22 10.5V8"/><path class="ft" pathLength="100" d="M13.5 2H12C7.28595 2 4.92893 2 3.46447 3.46447C2.49073 4.43821 2.16444 5.80655 2.0551 8"/></g><path d="M6.5 18v-8M11 18v-5M15.5 18v-2"/><g class="acc"><path d="M19 2v7"/><path d="m16 6 3 3 3-3"/></g></svg>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
         </button>
       </div>
@@ -1698,6 +1741,18 @@ searchInput.addEventListener('input', () => {
   applySort();
 });
 
+// splash: repornește animația la deschidere și la închidere
+function splash(){
+  searchBar.classList.remove('splash');
+  void searchBar.offsetWidth;
+  searchBar.classList.add('splash');
+}
+searchInput.addEventListener('focus', () => { if(!searchInput.value) splash(); });
+searchInput.addEventListener('blur', () => { if(!searchInput.value) splash(); });
+
+// păstrează focusul în input, ca bara să nu pâlpâie la ștergere
+searchClear.addEventListener('mousedown', (e) => e.preventDefault());
+
 searchClear.addEventListener('click', () => {
   searchInput.value = '';
   searchQuery = '';
@@ -1740,7 +1795,7 @@ function syncHeroVideoOffset(){
     return;
   }
 
-  const HALF_LOGO = 44; // jumătate din diametrul siglei (.brand-mark = 88px)
+  const HALF_LOGO = 44 + 25; // jumătate din siglă (88px) + rotunjirea de 25px de sub poză
   const videoHeight = frame.getBoundingClientRect().height;
   headerEl.style.paddingTop = Math.max(0, videoHeight - HALF_LOGO) + 'px';
 }
